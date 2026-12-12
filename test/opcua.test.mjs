@@ -47,7 +47,7 @@ const portOpen = () => new Promise(r => { const c = net.connect(PORT, '127.0.0.1
 
 /* the README's "## Fuuz subscriptions" table */
 function fuuzRows() {
-  const md = fs.readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  const md = fs.readFileSync(new URL('../SIMULATOR.md', import.meta.url), 'utf8');
   const sec = md.split('## Fuuz subscriptions')[1].split('\n## ')[0];
   return sec.split('\n').filter(l => /^\| [a-z0-9_]+ \| `ns=/.test(l)).map(l => {
     const c = l.split('|').map(x => x.trim());

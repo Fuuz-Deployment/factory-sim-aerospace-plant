@@ -17,7 +17,7 @@ NCRs, MRB hold). Built on `@plant-sim/sim-core` (config UI, control API, faults,
 | Preset | `aerostructures-plant` (234 tags, 17 catalog alarms, 23 limit alarms, 8 scenarios) |
 
 ```
-docker compose -p plant-sims -f apps/opcua-aerospace/docker-compose.yml up -d --build   # from sims/
+docker compose up -d --build            # from source, on the plant-floor network
 npm test -w @plant-sim/opcua-aerospace                                                   # from sims/
 ```
 
