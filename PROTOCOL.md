@@ -27,9 +27,10 @@ server would.
 ## 2. OPC UA surface
 
 * Endpoint `opc.tcp://<host>:4840/UA/Aerospace`, security None + anonymous by default (settings add
-  Basic256Sha256 Sign / SignAndEncrypt and a user name). Docker: plant-floor IP 172.30.0.91, host port
-  4891, and the host URL is advertised too (`OPCUA_ADVERTISED_ENDPOINTS`) because clients reconnect to
-  the URL the server returns.
+  Basic256Sha256 Sign / SignAndEncrypt and a user name). Under the fuuz-sim app it listens on
+  port 4891 (`PROTOCOL_PORT`); the Fuuz gateway reaches it at `host.docker.internal:4891`. Extra endpoint
+  URLs can be advertised (`OPCUA_ADVERTISED_ENDPOINTS`) because clients reconnect to the URL the server
+  returns.
 * ns=1 is `urn:plant-sims:opcua-aerospace` (device.identity.applicationUri). Every tag is a variable
   `Objects/ENT-ACME/SITE-WICHITA/<area>/<line>/<unit>/<signal>` with the **string node id
   `ns=1;s=<that path>`** (no `Objects/`). Numeric tags with a unit are AnalogItemType (EURange,

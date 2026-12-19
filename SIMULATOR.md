@@ -9,17 +9,29 @@ NCRs, MRB hold). Built on `@plant-sim/sim-core` (config UI, control API, faults,
 
 | | |
 |---|---|
-| Endpoint (plant-floor network) | `opc.tcp://opcua-aerospace:4840/UA/Aerospace` (172.30.0.91:4840) |
 | Endpoint (from the PC) | `opc.tcp://localhost:4891/UA/Aerospace` |
+| Endpoint (from the Fuuz gateway in Docker) | `opc.tcp://host.docker.internal:4891/UA/Aerospace` |
 | Config UI + control API | http://localhost:7091 |
 | Security | None, anonymous (Basic256Sha256 and a user name optional in Settings) |
 | Namespace | ns=1 = `urn:plant-sims:opcua-aerospace`; every tag is `ns=1;s=<browse path>` |
 | Preset | `aerostructures-plant` (234 tags, 17 catalog alarms, 23 limit alarms, 8 scenarios) |
 
+## Run from source
+
+Node.js 22 or later. From the repo root:
+
 ```
-docker compose up -d --build            # from source, on the plant-floor network
-npm test -w @plant-sim/opcua-aerospace                                                   # from sims/
+npm ci
+npm test
+PRESET=aerostructures-plant PROTOCOL_PORT=4891 ADVERTISE_PORT=4891 UI_PORT=7091 npm start
 ```
+
+`npm start` runs `node src/main.mjs`. Without `UI_PORT` and `PROTOCOL_PORT` the core's UI port and OPC UA port 4840
+are used. The environment it reads: `PROTOCOL_PORT` (OPC UA port), `OPCUA_PATH` (default `/UA/Aerospace`),
+`OPCUA_ALT_HOSTS` (extra host names clients may use), `OPCUA_ADVERTISED_ENDPOINTS` (extra endpoint URLs),
+`ADVERTISE_HOST` / `ADVERTISE_PORT` (the endpoint on the Device page), `PKI_DIR` (default `pki` next to
+`STATE_FILE`), plus the core's `PRESET`, `STATE_FILE`, `UI_PORT`, `DEVICE_NAME`, `SEED` and `TIME_FACTOR`. The
+fuuz-sim app starts it with the environment in [install/sim.json](install/sim.json).
 
 ## The plant
 
@@ -89,9 +101,9 @@ node-opcua client and checks the data type.
 | alarm_code | `ns=1;s=ENT-ACME/SITE-WICHITA/AREA-OPS/LINE-SCADA/ALM01/ActiveAlarmCode` | String | | e.g. `AC1_CURE_OOS`, empty when none | Code of the highest-severity active alarm |
 | alarm_text | `ns=1;s=ENT-ACME/SITE-WICHITA/AREA-OPS/LINE-SCADA/ALM01/ActiveAlarmText` | String | | e.g. `AC01 cure out of specification` | Text of that alarm |
 
-Gateway device settings: endpoint `opc.tcp://opcua-aerospace:4840/UA/Aerospace` (or
-`opc.tcp://172.30.0.91:4840/UA/Aerospace`) once the gateway is on the plant-floor network;
-`opc.tcp://<PC>:4891/UA/Aerospace` from outside Docker. Security policy None, mode None, anonymous.
+Gateway device settings: endpoint `opc.tcp://host.docker.internal:4891/UA/Aerospace` from the Fuuz gateway
+(it runs in Docker and reaches the simulator on the host's port); `opc.tcp://<PC>:4891/UA/Aerospace` from
+another computer. Security policy None, mode None, anonymous.
 The `MRBHold` count sits next to `NCROpen` (`…/MES01/MRBHold`) if you want it too.
 
 ## Files

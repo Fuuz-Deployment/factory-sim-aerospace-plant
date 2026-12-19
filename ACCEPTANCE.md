@@ -1,7 +1,7 @@
 # Acceptance: opcua-aerospace against real clients
 
-Run on the host after `docker compose -p plant-sims -f apps/opcua-aerospace/docker-compose.yml up -d --build`
-(from `sims/`). Tick each line and note the client version. Nothing here writes to a Fuuz tenant
+Run with the simulator started on the host (the fuuz-sim app, or `npm start` with the environment in
+`install/sim.json`, see SIMULATOR.md). Tick each line and note the client version. Nothing here writes to a Fuuz tenant
 unless you choose to create device subscriptions there.
 
 ## A. UaExpert (Unified Automation), from the PC
@@ -28,10 +28,10 @@ unless you choose to create device subscriptions there.
 - [ ] Settings → Security = all, Save: the server restarts. Reconnect with Basic256Sha256
       SignAndEncrypt.
 
-## B. Fuuz gateway (plant-floor network)
-Prerequisite: the gateway container is on `plant-floor`.
-- [ ] Device with driver *OPC UA client* (`opcuaClient`), URL `opc.tcp://opcua-aerospace:4840/UA/Aerospace`
-      (or `opc.tcp://172.30.0.91:4840/UA/Aerospace`), Security None, Anonymous: it connects.
+## B. Fuuz gateway
+Prerequisite: the Fuuz gateway (sims-gateway) runs in Docker on the same computer.
+- [ ] Device with driver *OPC UA client* (`opcuaClient`), URL `opc.tcp://host.docker.internal:4891/UA/Aerospace`,
+      Security None, Anonymous: it connects.
 - [ ] Create the 18 subscriptions from README § Fuuz subscriptions, each `{ nodes: ['<node id>'] }`
       with the address column copied exactly. All 18 deliver values. Config UI → Clients shows one OPC UA
       session per subscription and no refusals.

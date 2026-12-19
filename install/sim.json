@@ -11,5 +11,19 @@
   "needs": [],
   "bundles": [
     "discrete"
-  ]
+  ],
+  "env": {
+    "PRESET": "aerostructures-plant",
+    "PROTOCOL_PORT": "4891",
+    "ADVERTISE_HOST": "localhost",
+    "ADVERTISE_PORT": "4891"
+  },
+  "fuuz": {
+    "package": "Plant Sim Aerospace Plant",
+    "packageVersion": "1.1.3",
+    "dashboardRoute": "/simsAerospace/plantSimAerospacePlantDashboard",
+    "devices": [
+      "simsAerospaceOpcua"
+    ]
+  }
 }
